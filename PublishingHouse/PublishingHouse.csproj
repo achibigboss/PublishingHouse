@@ -14,4 +14,11 @@
     <Folder Include="Controllers\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\PublishingHouse.DTO\PublishingHouse.DTO.csproj" />
+    <ProjectReference Include="..\PublishingHouse.Extensions\PublishingHouse.Extensions.csproj" />
+    <ProjectReference Include="..\PublishingHouse.Repositories\PublishingHouse.Repositories.csproj" />
+    <ProjectReference Include="..\PublishingHouse.Services\PublishingHouse.Services.csproj" />
+  </ItemGroup>
+
 </Project>

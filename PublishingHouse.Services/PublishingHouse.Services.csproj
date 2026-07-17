@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\PublishingHouse.DTO\PublishingHouse.DTO.csproj" />
+  </ItemGroup>
+
 </Project>

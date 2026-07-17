@@ -18,6 +18,13 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\PublishingHouse.Database\PublishingHouse.Database.sqlproj" />
+    <ProjectReference Include="..\PublishingHouse.DTO\PublishingHouse.DTO.csproj" />
+    <ProjectReference Include="..\PublishingHouse.Repositories\PublishingHouse.Repositories.csproj" />
+    <ProjectReference Include="..\PublishingHouse.Services\PublishingHouse.Services.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Using Include="NUnit.Framework" />
   </ItemGroup>
 

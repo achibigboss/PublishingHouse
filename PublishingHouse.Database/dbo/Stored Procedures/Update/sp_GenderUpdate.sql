@@ -7,7 +7,7 @@ begin
 
 	if not exists(select 1 from Gender where GenderId = @GenderId)
 	begin
-		raiserror('Gender does not exists'16,1)
+		raiserror('Gender does not exists',16,1)
 		return 1
 	end
 

@@ -1,10 +1,11 @@
 ﻿using Dapper;
 using PublishingHouse.DTO;
+using PublishingHouse.Services.Interfaces.Repositories;
 using System.Data;
 
 namespace PublishingHouse.Repositories;
 
-internal sealed class ProductRepository : BaseRepository<Product>
+internal sealed class ProductRepository : BaseRepository<Product>, IProductRepository
 {
     public ProductRepository(IDbConnection connection)
         : base(connection) { }

@@ -1,10 +1,11 @@
 ﻿using Dapper;
 using PublishingHouse.DTO;
+using PublishingHouse.Services.Interfaces.Repositories;
 using System.Data;
 
 namespace PublishingHouse.Repositories;
 
-internal sealed class CityRepository : BaseRepository<City>
+internal sealed class CityRepository : BaseRepository<City>, ICityRepository
 {
     public CityRepository(IDbConnection connection) :
         base(connection) { }

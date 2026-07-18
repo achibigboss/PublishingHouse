@@ -1,9 +1,10 @@
 ﻿using Dapper;
 using System.Data;
+using PublishingHouse.Services.Interfaces.Repositories;
 
 namespace PublishingHouse.Repositories;
 
-internal abstract class BaseRepository<T>
+internal abstract class BaseRepository<T> : IBaseRepository<T>
 {
     private string createDate = "CreateDate";
     private string updateDate = "UpdateDate";

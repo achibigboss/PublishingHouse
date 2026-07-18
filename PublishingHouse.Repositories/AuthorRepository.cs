@@ -1,10 +1,11 @@
 ﻿using Dapper;
 using PublishingHouse.DTO;
+using PublishingHouse.Services.Interfaces.Repositories;
 using System.Data;
 
 namespace PublishingHouse.Repositories;
 
-internal sealed class AuthorRepository : BaseRepository<Author>
+internal sealed class AuthorRepository : BaseRepository<Author>, IAuthorRepository
 {
     public AuthorRepository(IDbConnection connection) :
         base(connection) { }

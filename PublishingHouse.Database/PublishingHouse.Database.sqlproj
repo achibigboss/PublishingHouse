@@ -102,5 +102,12 @@
     <Build Include="dbo\Stored Procedures\Update\sp_ProductUpdate.sql" />
     <Build Include="dbo\Stored Procedures\Update\sp_ProductTypeUpdate.sql" />
     <Build Include="dbo\Stored Procedures\Update\sp_PublisherUpdate.sql" />
+    <Build Include="dbo\Stored Procedures\Delete\sp_AuthorDelete.sql" />
+    <Build Include="dbo\Stored Procedures\Delete\sp_PublisherDelete.sql" />
+    <Build Include="dbo\Stored Procedures\Delete\sp_ProductDelete.sql" />
+    <Build Include="dbo\Stored Procedures\Delete\sp_ProductTypeDelete.sql" />
+    <Build Include="dbo\Stored Procedures\Delete\sp_CityDelete.sql" />
+    <Build Include="dbo\Stored Procedures\Delete\sp_CountryDelete.sql" />
+    <Build Include="dbo\Stored Procedures\Delete\sp_GenderDelete.sql" />
   </ItemGroup>
 </Project>

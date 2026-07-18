@@ -12,6 +12,7 @@ public class Author
     public int CountryId { get; set; }
     public string PhoneNumber { get; set; } = null!;
     public string Email { get; set; } = null!;
+    public bool IsActive { get; set; }
     public DateTime CreateDate { get; set; }
     public DateTime UpdateDate { get; set; }
 }

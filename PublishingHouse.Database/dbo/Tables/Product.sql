@@ -9,6 +9,7 @@
 	PublisherId int not null references Publisher(PublisherId),
 	PageCount int,
 	Address Nvarchar(500),
+	IsActive bit not null default 1,
 	CreateDate datetime not null default getdate(),
 	UpdateDate datetime null
 )

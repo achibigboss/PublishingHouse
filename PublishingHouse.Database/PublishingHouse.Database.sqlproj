@@ -74,5 +74,12 @@
     <Build Include="dbo\Tables\AuthorProduct.sql" />
     <Build Include="dbo\Tables\ProductType.sql" />
     <Build Include="dbo\Tables\Publisher.sql" />
+    <Build Include="dbo\Stored Procedures\GetAll\sp_CityGetAll.sql" />
+    <Build Include="dbo\Stored Procedures\GetAll\sp_AuthorGetAll.sql" />
+    <Build Include="dbo\Stored Procedures\GetAll\sp_CountryGetAll.sql" />
+    <Build Include="dbo\Stored Procedures\GetAll\sp_GenderGetAll.sql" />
+    <Build Include="dbo\Stored Procedures\GetAll\sp_ProductGetAll.sql" />
+    <Build Include="dbo\Stored Procedures\GetAll\sp_ProductTypeGetAll.sql" />
+    <Build Include="dbo\Stored Procedures\GetAll\sp_PublisherGetALl.sql" />
   </ItemGroup>
 </Project>

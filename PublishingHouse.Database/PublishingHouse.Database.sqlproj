@@ -95,5 +95,12 @@
     <Build Include="dbo\Stored Procedures\Insert\sp_ProductInsert.sql" />
     <Build Include="dbo\Stored Procedures\Insert\sp_ProductTypeInsert.sql" />
     <Build Include="dbo\Stored Procedures\Insert\sp_PublisherInsert.sql" />
+    <Build Include="dbo\Stored Procedures\Update\sp_AuthorUpdate.sql" />
+    <Build Include="dbo\Stored Procedures\Update\sp_CityUpdate.sql" />
+    <Build Include="dbo\Stored Procedures\Update\sp_CountryUpdate.sql" />
+    <Build Include="dbo\Stored Procedures\Update\sp_GenderUpdate.sql" />
+    <Build Include="dbo\Stored Procedures\Update\sp_ProductUpdate.sql" />
+    <Build Include="dbo\Stored Procedures\Update\sp_ProductTypeUpdate.sql" />
+    <Build Include="dbo\Stored Procedures\Update\sp_PublisherUpdate.sql" />
   </ItemGroup>
 </Project>

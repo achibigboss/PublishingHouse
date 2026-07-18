@@ -5,7 +5,6 @@ namespace PublishingHouse.Repositories;
 
 internal abstract class BaseRepository<T>
 {
-    private string isActive = "IsActive";
     private string createDate = "CreateDate";
     private string updateDate = "UpdateDate";
 
@@ -45,7 +44,6 @@ internal abstract class BaseRepository<T>
         DynamicParameters parameters = new DynamicParameters();
         foreach (var prop in typeof(T).GetProperties()
             .Where(p => p.Name != _idPropertyName
-                      && p.Name != isActive
                       && p.Name != createDate
                       && p.Name != updateDate))
         {
@@ -67,8 +65,7 @@ internal abstract class BaseRepository<T>
         DynamicParameters parameters = new DynamicParameters();
         foreach (var prop in typeof(T).GetProperties()
             .Where(p => p.Name != createDate
-                     && p.Name != updateDate
-                     && p.Name != isActive))
+                     && p.Name != updateDate))
         {
             parameters.Add(prop.Name, prop.GetValue(entity));
         }

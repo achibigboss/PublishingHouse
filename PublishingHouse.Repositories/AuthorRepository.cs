@@ -1,0 +1,55 @@
+﻿using Dapper;
+using PublishingHouse.DTO;
+using System.Data;
+
+namespace PublishingHouse.Repositories;
+
+internal sealed class AuthorRepository : BaseRepository<Author>
+{
+    public AuthorRepository(IDbConnection connection) :
+        base(connection) { }
+
+    public override int Insert(Author entity)
+    {
+        ArgumentNullException.ThrowIfNull(entity);
+
+        DynamicParameters parameter = new DynamicParameters();
+        parameter.Add("FirstName", entity.FirstName);
+        parameter.Add("LastName", entity.LastName);
+        parameter.Add("GenderId", entity.GenderId);
+        parameter.Add("IdNumber", entity.IdNumber);
+        parameter.Add("Birthdate", entity.BirthDay);
+        parameter.Add("CityId", entity.Cityid);
+        parameter.Add("CountryId", entity.CountryId);
+        parameter.Add("PhoneNumber", entity.PhoneNumber);
+        parameter.Add("Email", entity.Email);
+        parameter.Add("AuthorId", entity.AuthorId, DbType.Int32, direction: ParameterDirection.Output);
+
+        _connection.Execute(
+            "sp_AuthorInsert",
+            parameter,
+            commandType: CommandType.StoredProcedure);
+
+        return parameter.Get<int>("AuthorId");
+    }
+
+    public override void Update(Author entity)
+    {
+        ArgumentNullException.ThrowIfNull(entity);
+
+        DynamicParameters parameter = new DynamicParameters();
+        parameter.Add("AuthorId", entity.AuthorId);
+        parameter.Add("FirstName", entity.FirstName);
+        parameter.Add("LastName", entity.LastName);
+        parameter.Add("IdNumber", entity.IdNumber);
+        parameter.Add("Birthdate", entity.BirthDay);
+        parameter.Add("CityId", entity.Cityid);
+        parameter.Add("PhoneNumber", entity.PhoneNumber);
+        parameter.Add("Email", entity.Email);
+
+        _connection.Execute(
+            "sp_AuthorUpdate",
+            parameter,
+            commandType: CommandType.StoredProcedure);
+    }
+}

@@ -1,0 +1,40 @@
+﻿using Dapper;
+using PublishingHouse.DTO;
+using System.Data;
+
+namespace PublishingHouse.Repositories;
+
+internal sealed class CityRepository : BaseRepository<City>
+{
+    public CityRepository(IDbConnection connection) :
+        base(connection) { }
+
+    public override int Insert(City entity)
+    {
+        ArgumentNullException.ThrowIfNull(entity);
+
+        var parameters = new DynamicParameters();
+        parameters.Add("CountryId", entity.CountryId);
+        parameters.Add("Name", entity.Name);
+        parameters.Add("CityId", dbType: DbType.Int32, direction: ParameterDirection.Output);
+
+        _connection.Execute(
+            "sp_cityInsert",
+            parameters,
+            commandType: CommandType.StoredProcedure);
+        return parameters.Get<int>("CityId");
+    }
+
+    public override void Update(City entity)
+    {
+        ArgumentNullException.ThrowIfNull(entity);
+
+        var parameters = new DynamicParameters();
+        parameters.Add("Name", entity.Name);
+
+        _connection.Execute(
+            "sp_cityUpdate",
+            parameters,
+            commandType: CommandType.StoredProcedure);
+    }
+}

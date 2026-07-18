@@ -1,12 +1,12 @@
 ﻿create procedure sp_GenderInsert
 @GenderType char(1),
-@Id int output
+@GenderId int output
 as
 begin
 	set nocount on;
 
 	insert into Gender (GenderType) values (@GenderType)
 
-	set @Id = SCOPE_IDENTITY();
+	set @GenderId = SCOPE_IDENTITY();
 	return 1;
 end

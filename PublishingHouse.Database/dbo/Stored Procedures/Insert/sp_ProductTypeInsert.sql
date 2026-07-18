@@ -1,12 +1,12 @@
 ﻿create procedure sp_ProductTypeInsert
 @Name nvarchar(50),
-@Id int output
+@ProductTypeId int output
 as
 begin
 	set nocount on;
 
 	insert into ProductType (Name) values (@Name)
 
-	set @Id = SCOPE_IDENTITY(); 
+	set @ProductTypeId = SCOPE_IDENTITY(); 
 	return 0;
 end

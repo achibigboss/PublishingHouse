@@ -8,7 +8,7 @@
 @CountryId int,
 @PhoneNumber char(50),
 @Email varchar(50),
-@Id int output
+@AuthorId int output
 as
 begin
 	set nocount on;
@@ -16,6 +16,6 @@ begin
 	insert into Author (FirstName,LastName,GenderId,IdNumber,BirthDay,Cityid,CountryId,PhoneNumber,Email)
 	values (@FirstName,@LastName,@GenderId,@IdNumber,@BirthDay,@Cityid,@CountryId,@PhoneNumber,@Email)
 
-	set @Id = SCOPE_IDENTITY();
+	set @AuthorId = SCOPE_IDENTITY();
 	return 0;
 end

@@ -1,10 +1,10 @@
 ﻿create procedure sp_ProductGetById
-@ProductId int
+@Id int
 as
 begin
 	set nocount on;
 
-	if not exists (select * from Product where ProductId = @ProductId and IsActive = 1)
+	if not exists (select * from Product where ProductId = @Id and IsActive = 1)
 	begin
 		raiserror('Product does not exists or is inactive',16,1)
 		return 1
@@ -12,7 +12,7 @@ begin
 
 	select *
 	from Product
-	where ProductId = @ProductId
+	where ProductId = @Id
 
 	return 0;
 end

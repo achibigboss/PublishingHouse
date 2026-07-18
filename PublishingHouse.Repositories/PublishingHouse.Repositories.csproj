@@ -7,6 +7,11 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Dapper" Version="2.1.72" />
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="7.0.2" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\PublishingHouse.Database\PublishingHouse.Database.sqlproj" />
     <ProjectReference Include="..\PublishingHouse.DTO\PublishingHouse.DTO.csproj" />
     <ProjectReference Include="..\PublishingHouse.Services\PublishingHouse.Services.csproj" />

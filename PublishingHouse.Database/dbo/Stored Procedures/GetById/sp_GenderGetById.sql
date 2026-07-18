@@ -1,10 +1,10 @@
 ﻿create procedure sp_GenderGetById
-@GenderId int
+@Id int
 as
 begin
 	set nocount on;
 
-	if not exists(select 1 from Gender where GenderId = @GenderId)
+	if not exists(select 1 from Gender where GenderId = @Id)
 	begin
 		raiserror('Gender with such Id not added',16,1)
 		return 1
@@ -12,7 +12,7 @@ begin
 
 	select *
 	from Gender
-	where GenderId = @GenderId
+	where GenderId = @Id
 
 	return 0;
 end

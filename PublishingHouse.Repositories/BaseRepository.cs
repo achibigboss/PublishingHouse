@@ -28,4 +28,10 @@ internal abstract class BaseRepository<T>
             $"sp_{_entityName}GetAll",
             commandType: CommandType.StoredProcedure);
     }
+
+    public int Insert(T entity)
+    {
+
+    }
+
 }

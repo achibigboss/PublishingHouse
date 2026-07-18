@@ -7,7 +7,7 @@
 @PublisherId int,
 @PageCount int,
 @Address Nvarchar(500),
-@ProductId int output
+@Id int output
 as
 begin
 	set nocount on;
@@ -15,6 +15,6 @@ begin
 	insert into Product (ProductName,Annotation,ProductTypeId,Isbn,ReleaseDate,PublisherId,PageCount,Address)
 	values (@ProductName,@Annotation,@ProductTypeId,@Isbn,@ReleaseDate,@PublisherId,@PageCount,@Address)
 
-	set @ProductId = SCOPE_IDENTITY();
+	set @Id = SCOPE_IDENTITY();
 	return 0;
 end

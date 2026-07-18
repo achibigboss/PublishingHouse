@@ -88,5 +88,12 @@
     <Build Include="dbo\Stored Procedures\GetById\sp_ProductGetById.sql" />
     <Build Include="dbo\Stored Procedures\GetById\sp_ProductTypeGetById.sql" />
     <Build Include="dbo\Stored Procedures\GetById\sp_PublisherGetById.sql" />
+    <Build Include="dbo\Stored Procedures\Insert\sp_CountryInsert.sql" />
+    <Build Include="dbo\Stored Procedures\Insert\sp_CityInsert.sql" />
+    <Build Include="dbo\Stored Procedures\Insert\sp_GenderInsert.sql" />
+    <Build Include="dbo\Stored Procedures\Insert\sp_AuthorInsert.sql" />
+    <Build Include="dbo\Stored Procedures\Insert\sp_ProductInsert.sql" />
+    <Build Include="dbo\Stored Procedures\Insert\sp_ProductTypeInsert.sql" />
+    <Build Include="dbo\Stored Procedures\Insert\sp_PublisherInsert.sql" />
   </ItemGroup>
 </Project>

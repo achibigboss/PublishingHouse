@@ -5,7 +5,7 @@
 	LastName nvarchar(50) not null,
 	GenderId int not null references Gender(GenderId),
 	IdNumber char(11) not null,
-	BirthDay date not null,
+	BirthDay datetime not null,
 	Cityid int not null references City(CityId),
 	CountryId int not null references Country(CountryId),
 	PhoneNumber char(50) check (len(PhoneNumber) > 4),

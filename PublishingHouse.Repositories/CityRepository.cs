@@ -32,7 +32,9 @@ internal sealed class CityRepository : BaseRepository<City>, ICityRepository
         ArgumentNullException.ThrowIfNull(entity);
 
         var parameters = new DynamicParameters();
+        parameters.Add("CityId", entity.CityId);
         parameters.Add("Name", entity.Name);
+
 
         _connection.Execute(
             "sp_cityUpdate",

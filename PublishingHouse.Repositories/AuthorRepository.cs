@@ -7,8 +7,8 @@ namespace PublishingHouse.Repositories;
 
 internal sealed class AuthorRepository : BaseRepository<Author>, IAuthorRepository
 {
-    public AuthorRepository(IDbConnection connection) :
-        base(connection) { }
+    public AuthorRepository(IDbConnection connection, Func<IDbTransaction> getTransaction)
+        : base(connection, getTransaction) { }
 
     public override int Insert(Author entity)
     {
@@ -29,6 +29,7 @@ internal sealed class AuthorRepository : BaseRepository<Author>, IAuthorReposito
         _connection.Execute(
             "sp_AuthorInsert",
             parameter,
+            transaction: _getTransaction(),
             commandType: CommandType.StoredProcedure);
 
         return parameter.Get<int>("AuthorId");
@@ -51,6 +52,7 @@ internal sealed class AuthorRepository : BaseRepository<Author>, IAuthorReposito
         _connection.Execute(
             "sp_AuthorUpdate",
             parameter,
+            transaction: _getTransaction(),
             commandType: CommandType.StoredProcedure);
     }
 }

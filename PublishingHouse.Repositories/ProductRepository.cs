@@ -7,8 +7,8 @@ namespace PublishingHouse.Repositories;
 
 internal sealed class ProductRepository : BaseRepository<Product>, IProductRepository
 {
-    public ProductRepository(IDbConnection connection)
-        : base(connection) { }
+    public ProductRepository(IDbConnection connection, Func<IDbTransaction> getTransaction)
+        : base(connection, getTransaction) { }
 
     public override int Insert(Product entity)
     {
@@ -28,6 +28,7 @@ internal sealed class ProductRepository : BaseRepository<Product>, IProductRepos
         _connection.Execute(
             "sp_ProductInsert",
             parameters,
+            transaction: _getTransaction(),
             commandType: CommandType.StoredProcedure);
 
         return parameters.Get<int>("ProductId");
@@ -49,6 +50,7 @@ internal sealed class ProductRepository : BaseRepository<Product>, IProductRepos
         _connection.Execute(
             "sp_ProductUpdate",
             parameters,
+            transaction: _getTransaction(),
             commandType: CommandType.StoredProcedure);
     }
 }

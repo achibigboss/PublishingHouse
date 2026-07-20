@@ -7,8 +7,8 @@ namespace PublishingHouse.Repositories;
 
 internal sealed class CityRepository : BaseRepository<City>, ICityRepository
 {
-    public CityRepository(IDbConnection connection) :
-        base(connection) { }
+    public CityRepository(IDbConnection connection, Func<IDbTransaction> getTransaction)
+        : base(connection, getTransaction) { }
 
     public override int Insert(City entity)
     {
@@ -22,6 +22,7 @@ internal sealed class CityRepository : BaseRepository<City>, ICityRepository
         _connection.Execute(
             "sp_cityInsert",
             parameters,
+            transaction: _getTransaction(),
             commandType: CommandType.StoredProcedure);
         return parameters.Get<int>("CityId");
     }
@@ -36,6 +37,7 @@ internal sealed class CityRepository : BaseRepository<City>, ICityRepository
         _connection.Execute(
             "sp_cityUpdate",
             parameters,
+            transaction: _getTransaction(),
             commandType: CommandType.StoredProcedure);
     }
 }

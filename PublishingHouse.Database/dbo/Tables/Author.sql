@@ -9,7 +9,7 @@
 	Cityid int not null references City(CityId),
 	CountryId int not null references Country(CountryId),
 	PhoneNumber char(50) check (len(PhoneNumber) > 4),
-	Email varchar(50) not null, -- make validation 
+	Email varchar(50) not null, -- make validation
 	IsActive bit not null default 1,
 	CreateDate datetime not null default getdate(),
 	UpdateDate datetime null

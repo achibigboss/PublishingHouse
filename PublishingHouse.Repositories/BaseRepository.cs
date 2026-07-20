@@ -6,17 +6,19 @@ namespace PublishingHouse.Repositories;
 
 internal abstract class BaseRepository<T> : IBaseRepository<T>
 {
-    private string createDate = "CreateDate";
-    private string updateDate = "UpdateDate";
+    private const string createDate = "CreateDate";
+    private const string updateDate = "UpdateDate";
 
 
     protected readonly IDbConnection _connection;
+    protected readonly Func<IDbTransaction> _getTransaction;
     private string _entityName;
     private string _idPropertyName;
 
-    public BaseRepository(IDbConnection connection)
+    public BaseRepository(IDbConnection connection,Func<IDbTransaction> getTransaction)
     {
         _connection = connection ?? throw new ArgumentNullException(nameof(connection));
+        _getTransaction = getTransaction ?? throw new ArgumentNullException(nameof(getTransaction));
         _entityName = typeof(T).Name;
         _idPropertyName = $"{_entityName}Id";
     }
@@ -28,6 +30,7 @@ internal abstract class BaseRepository<T> : IBaseRepository<T>
         return _connection.QuerySingle<T>(
             $"sp_{_entityName}GetById",
             new { Id = id},
+            transaction: _getTransaction(),
             commandType: CommandType.StoredProcedure);
     }
 
@@ -35,6 +38,7 @@ internal abstract class BaseRepository<T> : IBaseRepository<T>
     {
         return _connection.Query<T>(
             $"sp_{_entityName}GetAll",
+            transaction: _getTransaction(),
             commandType: CommandType.StoredProcedure);
     }
 
@@ -55,6 +59,7 @@ internal abstract class BaseRepository<T> : IBaseRepository<T>
         _connection.Execute(
             $"sp_{_entityName}Insert",
             parameters,
+            transaction: _getTransaction(),
             commandType: CommandType.StoredProcedure);
         return parameters.Get<int>(_idPropertyName);
     }
@@ -74,6 +79,7 @@ internal abstract class BaseRepository<T> : IBaseRepository<T>
         _connection.Execute(
             $"sp_{_entityName}Update",
             parameters,
+            transaction: _getTransaction(),
             commandType: CommandType.StoredProcedure);
     }
 
@@ -82,6 +88,7 @@ internal abstract class BaseRepository<T> : IBaseRepository<T>
         _connection.Execute(
             $"sp_{_entityName}Delete",
             new {Id = Id},
+            transaction: _getTransaction(),
             commandType: CommandType.StoredProcedure);
     }
 }

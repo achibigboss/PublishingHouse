@@ -6,6 +6,6 @@ namespace PublishingHouse.Repositories;
 
 internal sealed class CountryRepository : BaseRepository<Country>, ICountryRepository
 {
-    public CountryRepository(IDbConnection connection)
-        : base(connection) { }
+    public CountryRepository(IDbConnection connection, Func<IDbTransaction> getTransaction)
+        : base(connection, getTransaction) { }
 }

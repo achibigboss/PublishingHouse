@@ -6,7 +6,7 @@ namespace PublishingHouse.Repositories;
 
 internal sealed class ProductTypeRepository : BaseRepository<ProductType>, IProductTypeRepository
 {
-    public ProductTypeRepository(IDbConnection connection) 
-        : base(connection) { }
-    
+    public ProductTypeRepository(IDbConnection connection, Func<IDbTransaction> getTransaction)
+        : base(connection, getTransaction) { }
+
 }

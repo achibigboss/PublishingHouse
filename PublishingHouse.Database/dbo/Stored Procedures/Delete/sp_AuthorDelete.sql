@@ -13,7 +13,7 @@ begin
 	update Author
 		set IsActive = 0,
 			UpdateDate = GETDATE()
-	where Id = @Id
+	where AuthorId = @Id
 
 	return 0
 end

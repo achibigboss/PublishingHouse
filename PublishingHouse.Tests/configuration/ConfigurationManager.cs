@@ -9,6 +9,6 @@ internal static class ConfigurationManager
             .SetBasePath(AppContext.BaseDirectory)
             .AddJsonFile("appsettings.json", optional: false)
             .Build();
-
+    
     public static string ConnectionString => Configuration.GetConnectionString("PublishingHouse") ?? throw new InvalidOperationException("Connection string 'PublishingHouse' was not found.");
 }

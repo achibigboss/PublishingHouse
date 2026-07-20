@@ -8,7 +8,7 @@ public class Author
     public int GenderId { get; set; }
     public string IdNumber { get; set; } = null!;
     public DateTime BirthDay { get; set; }
-    public int Cityid { get; set; }
+    public int CityId { get; set; }
     public int CountryId { get; set; }
     public string PhoneNumber { get; set; } = null!;
     public string Email { get; set; } = null!;

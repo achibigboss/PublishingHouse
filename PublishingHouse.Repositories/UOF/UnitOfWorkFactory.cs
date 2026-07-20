@@ -1,7 +1,7 @@
 ﻿using PublishingHouse.Services.Interfaces.Repositories;
 using System.Data;
 
-namespace PublishingHouse.Repositories;
+namespace PublishingHouse.Repositories.UOF;
 
 public static class UnitOfWorkFactory
 {

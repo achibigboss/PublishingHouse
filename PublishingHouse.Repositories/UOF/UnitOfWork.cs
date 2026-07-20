@@ -1,7 +1,7 @@
 ﻿using System.Data;
 using PublishingHouse.Services.Interfaces.Repositories;
 
-namespace PublishingHouse.Repositories;
+namespace PublishingHouse.Repositories.UOF;
 
 internal sealed class UnitOfWork : IUnitOfWork,IDisposable
 {

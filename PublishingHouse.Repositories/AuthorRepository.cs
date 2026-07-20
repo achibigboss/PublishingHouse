@@ -19,8 +19,8 @@ internal sealed class AuthorRepository : BaseRepository<Author>, IAuthorReposito
         parameter.Add("LastName", entity.LastName);
         parameter.Add("GenderId", entity.GenderId);
         parameter.Add("IdNumber", entity.IdNumber);
-        parameter.Add("Birthdate", entity.BirthDay);
-        parameter.Add("CityId", entity.Cityid);
+        parameter.Add("BirthDay", entity.BirthDay);
+        parameter.Add("CityId", entity.CityId);
         parameter.Add("CountryId", entity.CountryId);
         parameter.Add("PhoneNumber", entity.PhoneNumber);
         parameter.Add("Email", entity.Email);
@@ -45,7 +45,7 @@ internal sealed class AuthorRepository : BaseRepository<Author>, IAuthorReposito
         parameter.Add("LastName", entity.LastName);
         parameter.Add("IdNumber", entity.IdNumber);
         parameter.Add("Birthdate", entity.BirthDay);
-        parameter.Add("CityId", entity.Cityid);
+        parameter.Add("CityId", entity.CityId);
         parameter.Add("PhoneNumber", entity.PhoneNumber);
         parameter.Add("Email", entity.Email);
 

@@ -64,6 +64,7 @@
     <Folder Include="dbo\Stored Procedures\Delete" />
     <Folder Include="dbo\Stored Procedures\GetById" />
     <Folder Include="dbo\Stored Procedures\GetAll" />
+    <Folder Include="dbo\Stored Procedures\helper" />
   </ItemGroup>
   <ItemGroup>
     <Build Include="dbo\Tables\Author.sql" />
@@ -109,5 +110,7 @@
     <Build Include="dbo\Stored Procedures\Delete\sp_CityDelete.sql" />
     <Build Include="dbo\Stored Procedures\Delete\sp_CountryDelete.sql" />
     <Build Include="dbo\Stored Procedures\Delete\sp_GenderDelete.sql" />
+    <Build Include="dbo\Stored Procedures\helper\sp_SeedDatabase.sql" />
+    <Build Include="dbo\Stored Procedures\helper\sp_ClearDatabase.sql" />
   </ItemGroup>
 </Project>

@@ -53,4 +53,47 @@ internal sealed class ProductRepository : BaseRepository<Product>, IProductRepos
             transaction: _getTransaction(),
             commandType: CommandType.StoredProcedure);
     }
+
+    public void AddAuthor(int productId, int authorId)
+    {
+        var parameters = new DynamicParameters();
+        parameters.Add("AuthorId", authorId);
+        parameters.Add("ProductId", productId);
+
+        _connection.Execute(
+            "sp_AuthorAddBook",
+            parameters,
+            transaction: _getTransaction(),
+            commandType: CommandType.StoredProcedure);
+    }
+
+    public void RemoveAuthor(int productId, int authorId)
+    {
+        var parameters = new DynamicParameters();
+        parameters.Add("AuthorId", authorId);
+        parameters.Add("ProductId", productId);
+
+        _connection.Execute(
+            "sp_AuthorRemoveBook",
+            parameters,
+            transaction: _getTransaction(),
+            commandType: CommandType.StoredProcedure);
+    }
+
+    public ProductWithAuthors GetByIdWithAuthors(int productId)
+    {
+        var parameters = new DynamicParameters();
+        parameters.Add("Id", productId);
+
+        using var multi = _connection.QueryMultiple(
+            "sp_ProductGetByIdWithAuthors",
+            parameters,
+            transaction: _getTransaction(),
+            commandType: CommandType.StoredProcedure);
+
+        ProductWithAuthors product = multi.ReadSingle<ProductWithAuthors>();
+        product.Authors = multi.Read<Author>().ToList();
+
+        return product;
+    }
 }

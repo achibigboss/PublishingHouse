@@ -65,6 +65,7 @@
     <Folder Include="dbo\Stored Procedures\GetById" />
     <Folder Include="dbo\Stored Procedures\GetAll" />
     <Folder Include="dbo\Stored Procedures\helper" />
+    <Folder Include="dbo\Stored Procedures\Bridge" />
   </ItemGroup>
   <ItemGroup>
     <Build Include="dbo\Tables\Author.sql" />
@@ -112,5 +113,9 @@
     <Build Include="dbo\Stored Procedures\Delete\sp_GenderDelete.sql" />
     <Build Include="dbo\Stored Procedures\helper\sp_SeedDatabase.sql" />
     <Build Include="dbo\Stored Procedures\helper\sp_ClearDatabase.sql" />
+    <Build Include="dbo\Stored Procedures\Bridge\sp_AuthorAddBook.sql" />
+    <Build Include="dbo\Stored Procedures\Bridge\sp_AuthorRemoveBook.sql" />
+    <Build Include="dbo\Stored Procedures\Bridge\sp_AuthorGetByIdWithBooks.sql" />
+    <Build Include="dbo\Stored Procedures\Bridge\sp_ProductGetByIdWithAuthors.sql" />
   </ItemGroup>
 </Project>

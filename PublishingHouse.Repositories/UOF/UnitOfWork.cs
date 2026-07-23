@@ -3,7 +3,7 @@ using PublishingHouse.Services.Interfaces.Repositories;
 
 namespace PublishingHouse.Repositories.UOF;
 
-internal sealed class UnitOfWork : IUnitOfWork,IDisposable
+internal sealed class UnitOfWork : IUnitOfWork, IDisposable
 {
     private IDbConnection _connection;
     private IDbTransaction _transaction;
@@ -105,11 +105,7 @@ internal sealed class UnitOfWork : IUnitOfWork,IDisposable
 
         if (disposing)
         {
-            _transaction?.Dispose();
-            if (_connection.State != ConnectionState.Closed)
-                _connection.Close();
-            _connection.Dispose();
-
+            _transaction?.Dispose(); 
         }
         _disposed = true;
     }

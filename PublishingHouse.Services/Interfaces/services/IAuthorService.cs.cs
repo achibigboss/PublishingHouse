@@ -11,4 +11,5 @@ public interface IAuthorService
     void Update(Author entity);
     AuthorWithBooks GetByIdWithBooks(int authorId);
     int Create(Author entity);
+    //TODO: add GetAll
 }

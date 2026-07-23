@@ -96,4 +96,13 @@ internal sealed class ProductRepository : BaseRepository<Product>, IProductRepos
 
         return product;
     }
+
+    public void Publish(int productId)
+    {
+        _connection.Execute(
+            "sp_ProductPublish",
+            new {Id = productId},
+            transaction: _getTransaction(),
+            commandType: CommandType.StoredProcedure);
+    }
 }

@@ -117,5 +117,6 @@
     <Build Include="dbo\Stored Procedures\Bridge\sp_AuthorRemoveBook.sql" />
     <Build Include="dbo\Stored Procedures\Bridge\sp_AuthorGetByIdWithBooks.sql" />
     <Build Include="dbo\Stored Procedures\Bridge\sp_ProductGetByIdWithAuthors.sql" />
+    <Build Include="dbo\Stored Procedures\Update\sp_ProductPublish.sql" />
   </ItemGroup>
 </Project>

@@ -12,6 +12,7 @@ public class ProductService : IProductService
     {
         _unitOfWork = unitOfWork ?? throw new ArgumentNullException(nameof(unitOfWork));
     }
+
     public int Create(Product entity)
     {
         ArgumentNullException.ThrowIfNull(entity);
@@ -88,6 +89,7 @@ public class ProductService : IProductService
             _unitOfWork.CloseConnection();
         }
     }
+
     private static void Validate(Product entity)
     {
         if (string.IsNullOrWhiteSpace(entity.ProductName) ||

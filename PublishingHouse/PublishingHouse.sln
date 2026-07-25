@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.36717.8 d17.14
+VisualStudioVersion = 17.14.36717.8
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PublishingHouse", "PublishingHouse.csproj", "{6FCA7862-E790-4AD2-BF3A-526025159994}"
 EndProject
@@ -46,11 +46,8 @@ Global
 		{D749A11C-EF33-4807-83C1-6FB8B58908D4}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{D749A11C-EF33-4807-83C1-6FB8B58908D4}.Release|Any CPU.Build.0 = Release|Any CPU
 		{6C97ECF7-6844-48A4-8533-45ADF29D8A2D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{6C97ECF7-6844-48A4-8533-45ADF29D8A2D}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{6C97ECF7-6844-48A4-8533-45ADF29D8A2D}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
 		{6C97ECF7-6844-48A4-8533-45ADF29D8A2D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{6C97ECF7-6844-48A4-8533-45ADF29D8A2D}.Release|Any CPU.Build.0 = Release|Any CPU
-		{6C97ECF7-6844-48A4-8533-45ADF29D8A2D}.Release|Any CPU.Deploy.0 = Release|Any CPU
 		{D42A38C4-F463-425C-AA14-C798CAB732DB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{D42A38C4-F463-425C-AA14-C798CAB732DB}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D42A38C4-F463-425C-AA14-C798CAB732DB}.Release|Any CPU.ActiveCfg = Release|Any CPU

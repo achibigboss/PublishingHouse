@@ -16,7 +16,7 @@ public class ProductsController : ControllerBase
         _productService = productService ?? throw new ArgumentNullException(nameof(productService));
     }
 
-    [HttpGet("{Id:int}")]
+    [HttpGet("{id:int}")]
     public IActionResult GetById(int id)
     {
         try

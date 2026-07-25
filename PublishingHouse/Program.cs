@@ -1,3 +1,9 @@
+using System.Data;
+using Microsoft.Data.SqlClient;
+using PublishingHouse.Repositories.UOF;
+using PublishingHouse.Services;
+using PublishingHouse.Services.Interfaces.services;
+using PublishingHouse.Services.Interfaces.Repositories;
 
 namespace PublishingHouse
 {
@@ -7,16 +13,21 @@ namespace PublishingHouse
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // Add services to the container.
-
             builder.Services.AddControllers();
-            // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
 
+            builder.Services.AddScoped<IDbConnection>(_ =>
+                new SqlConnection(builder.Configuration.GetConnectionString("PublishingHouse")));
+
+            builder.Services.AddScoped<IUnitOfWork>(sp =>
+                UnitOfWorkFactory.Create(sp.GetRequiredService<IDbConnection>()));
+
+            builder.Services.AddScoped<IProductService, ProductService>();
+            builder.Services.AddScoped<IAuthorService, AuthorService>();
+
             var app = builder.Build();
 
-            // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
             {
                 app.UseSwagger();
@@ -24,10 +35,7 @@ namespace PublishingHouse
             }
 
             app.UseHttpsRedirection();
-
             app.UseAuthorization();
-
-
             app.MapControllers();
 
             app.Run();

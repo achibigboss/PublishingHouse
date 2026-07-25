@@ -3,7 +3,7 @@ using PublishingHouse.Services.Interfaces.Repositories;
 
 namespace PublishingHouse.Repositories.UOF;
 
-internal sealed class UnitOfWork : IUnitOfWork, IDisposable
+public sealed class UnitOfWork : IUnitOfWork, IDisposable
 {
     private IDbConnection _connection;
     private IDbTransaction _transaction;

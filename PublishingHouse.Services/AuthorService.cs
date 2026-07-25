@@ -105,6 +105,9 @@ public class AuthorService : IAuthorService
         _unitOfWork.BeginTransaction();
         try
         {
+            ArgumentNullException.ThrowIfNull(entity);
+            Validate(entity);
+
             _unitOfWork.AuthorRepository.Update(entity);
             _unitOfWork.Commit();
         }
